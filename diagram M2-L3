@@ -1,0 +1,40 @@
+version": 1,
+  "author": "Jhobelyn Lagan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0.6, "left": -0.6, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -143.7, "left": 340.2, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -132,
+      "left": -103.8,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -128.4,
+      "left": 90.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -72.85,
+      "left": 153.6,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "dht1:VCC", "uno:5V", "red", [ "v240", "h-192" ] ],
+    [ "dht1:GND", "uno:GND.2", "black", [ "v240", "h-201.6" ] ],
+    [ "dht1:SDA", "uno:2", "green", [ "v38.4", "h9.7" ] ],
+    [ "led1:A", "r1:1", "purple", [ "v0" ] ],
+    [ "r1:2", "uno:8", "cyan", [ "v57.6", "h-39.6" ] ],
+    [ "led1:C", "uno:GND.3", "magenta", [ "v67.2", "h-134", "v268.8", "h201.6", "v19.2" ] ],
+    [ "bz1:2", "uno:9", "red", [ "v0" ] ],
+    [ "bz1:1", "uno:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
