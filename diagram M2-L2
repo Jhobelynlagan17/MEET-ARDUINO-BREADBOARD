@@ -1,0 +1,37 @@
+version": 1,
+  "author": "Jhobelyn Lagan",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": -114.6, "left": -0.6, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 118.4,
+      "left": -104.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -205.2,
+      "left": 32.6,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -149.65,
+      "left": 67.2,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "ldr1:VCC", "uno:5V", "red", [ "h86.4" ] ],
+    [ "uno:GND.2", "ldr1:GND", "black", [ "v67.1", "h3.9" ] ],
+    [ "ldr1:AO", "uno:A0", "green", [ "h0" ] ],
+    [ "led1:A", "r1:1", "gray", [ "v0" ] ],
+    [ "r1:2", "uno:8", "gray", [ "v0", "h46.8" ] ],
+    [ "led1:C", "uno:GND.3", "violet", [ "v38.4", "h-76.4", "v220.8", "h211.2", "v9.6" ] ]
+  ],
+  "dependencies": {}
+}
